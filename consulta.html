@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Agendamentos</title>
+  <link rel="stylesheet" href="css/consultas.css">
+  <script defer src="script/consultas.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Consulta de Agendamentos</h1>
+
+    <!-- 🧾 Formulário de Login -->
+    <div id="login-form">
+      <input type="text" id="cpf" placeholder="Digite seu CPF" required>
+      <input type="email" id="email" placeholder="Digite seu e-mail" required>
+      <div class="button-group">
+        <button class="back-button" onclick="window.location.href='index.html'">Voltar</button>
+        <button type="button" onclick="consultas()">Entrar</button>
+      </div>
+    </div>
+
+    <!-- 📋 Tabela de Consultas -->
+    <div id="consultas-table" style="display: none;">
+      <h2>Seus Agendamentos</h2>
+      <p>Clique em uma linha para visualizar detalhes.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Local</th>
+            <th>Tipo de Assunto</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 🔍 Modal de Detalhes -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Detalhes do Agendamento</h2>
+      <p><strong>Data:</strong> <span id="modal-data"></span></p>
+      <p><strong>Local:</strong> <span id="modal-local"></span></p>
+      <p><strong>Tipo de Assunto:</strong> <span id="modal-tipo"></span></p>
+    </div>
+  </div>
+</body>
+</html>

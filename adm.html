@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Administrativo - Escritório PH</title>
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/adm.css" />
+
+  <!-- Script principal -->
+  <script src="script/adm.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-gavel"></i>
+          <h1>Escritório PH</h1>
+        </div>
+        <div class="user-actions">
+          <button class="btn btn-logout" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container main-content">
+    <aside class="sidebar">
+      <ul class="sidebar-menu">
+        <li><a href="adm.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="cadastro.html"><i class="fas fa-users"></i> Cadastro</a></li>
+        <li><a href="#agendamento"><i class="fas fa-calendar-alt"></i> Agendamentos</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-content">
+      <!-- Cards -->
+      <div class="dashboard">
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-users"></i></div>
+          <div class="card-title">Total de Clientes</div>
+          <div class="card-value" id="totalClientes">0</div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="card-title">Agendamentos Hoje</div>
+          <div class="card-value" id="agendamentosHoje">0</div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-clock"></i></div>
+          <div class="card-title">Próximo Agendamento</div>
+          <div class="card-value" id="proximoAgendamento">--:--</div>
+        </div>
+      </div>
+
+      <!-- Buscar Cliente -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Buscar Cliente e Agendar Consulta</h2>
+        </div>
+
+        <form class="search-form">
+          <input type="text" class="form-control" id="input-cpf-cliente" placeholder="Digite o CPF do cliente">
+          <button type="button" class="btn btn-primary" id="btn-buscar-cliente">Buscar</button>
+        </form>
+
+        <div class="form-group">
+          <label for="client-name">Nome:</label>
+          <input type="text" class="form-control" id="client-name" readonly>
+        </div>
+
+        <div class="form-group">
+          <label for="client-email">Email:</label>
+          <input type="email" class="form-control" id="client-email" readonly>
+        </div>
+
+        <form class="appointment-form" id="form-agendamento">
+          <div class="form-group">
+            <label for="service">Serviço:</label>
+            <select class="form-control" id="service" required>
+              <option value="">Selecione um serviço</option>
+              <option value="Consulta Jurídica">Consulta Jurídica</option>
+              <option value="Assessoria Empresarial">Assessoria Empresarial</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Data:</label>
+            <input type="date" class="form-control" id="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="time">Hora:</label>
+            <input type="time" class="form-control" id="time" required>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="notes">Observações:</label>
+            <textarea class="form-control" id="notes" rows="3"></textarea>
+          </div>
+
+          <div class="form-group form-group-full">
+            <button type="submit" class="btn btn-primary">Agendar Consulta</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabela de Agendamentos -->
+      <div class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Agendamentos</h2>
+        </div>
+        <table class="appointments-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Serviço</th>
+              <th>Data</th>
+              <th>Hora</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-agendamentos"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Verificar se o usuário está logado
+    if (!localStorage.getItem('token')) {
+      window.location.href = '/login.html';
+    }
+
+    // Definir adminEmail automaticamente
+    if (!localStorage.getItem('adminEmail')) {
+      localStorage.setItem('adminEmail', 'admin@site.com');
+    }
+  </script>
+</body>
+</html>
